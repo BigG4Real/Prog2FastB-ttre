@@ -22,73 +22,79 @@ public class GameLoop
         {
             Console.Clear();
             AllPokemonPrint(ref Pokemons);
-            int whoToHit = Global.Funktion.TypeInt("What pokemon to hit?", 1, Pokemons.Count + 1) - 1;
-            Console.ReadLine();
-            List<string> attacks = AllAttacks(Pokemons[i]);
-            
-
+            int whoToHit = Global.Funktion.TypeInt($"Who should {Pokemons[i].Name} attack?", 1, Pokemons.Count + 1) - 1;
+            Console.Clear();
+            List<Action> attacks = AllAttacks(Pokemons[i], Pokemons[whoToHit]).ToList();
+            attacks[Global.Funktion.TypeInt($"What attack should {Pokemons[i].Name} use?", 1, attacks.Count + 1) - 1]();
             RemoveDeadPlayers(ref Pokemons);
         }
     }
     // https://stackoverflow.com/questions/23437970/how-to-create-a-list-of-methods-then-execute-them
-    List<Action> AllAttacks(Pokemon pokemon)
+    HashSet<Action> AllAttacks(Pokemon pokemon, IDamageble target)
     {
-        List<Action> attacks = new();
+        HashSet<Action> attacks = new();
+        List<string> names = new();
+        if (pokemon is DragonType dragon)
+        {
+            attacks.Add(() => dragon.DragonTail(target));
+            names.Add($"DragonTail"); 
+            attacks.Add(() => dragon.Outrage(target));
+            names.Add($"Outrage"); 
+        }
+        else if (pokemon is FireType fire)
+        {
+            attacks.Add(() => fire.Flamethrower(target));
+            names.Add($"Flamethrower"); 
+            attacks.Add(() => fire.Ember(target));
+            names.Add($"Ember"); 
+        }
+        else if (pokemon is WaterType water)
+        {
+            attacks.Add(() => water.WaterBomb(target));
+            names.Add($"WaterBomb"); 
+            attacks.Add(() => water.Spit(target));
+            names.Add($"Spit"); 
+        }
+        else if (pokemon is GrassType grass)
+        {
+            attacks.Add(() => grass.SeedBomb(target));
+            names.Add($"SeedBomb"); 
+            attacks.Add(() => grass.GrassGrow(target));
+            names.Add($"GrassGrow"); 
+        }
 
-        if (typeof(DragonType) == pokemon.GetType())
-        {
-            Type type = typeof(DragonType);
-            type = pokemon.GetType();
-            attacks.Add(type.GetMethod("DragonTail"));
-            attacks.Add($"DragonTail");
-        }
-        else if (typeof(FireType) == pokemon.GetType())
-        {
-            attacks.Add($"Flamethrower");
-            attacks.Add($"Ember");
-        }
-        else if (typeof(WaterType) == pokemon.GetType())
-        {
-            attacks.Add($"WaterBomb");
-            attacks.Add($"Spit");
-        }
-        else if (typeof(GrassType) == pokemon.GetType())
-        {
-            attacks.Add($"SeedBomb");
-            attacks.Add($"GrassGrow");
-        }
         //Special move
-        if (typeof(Gibble) == pokemon.GetType())
+        if (pokemon is Gibble gibble)
         {
-            attacks.Add($"Instakill");
+            attacks.Add(() => gibble.Instakill(target));
+            names.Add($"Instakill"); 
         }
-        else if (typeof(FireGuy) == pokemon.GetType())
+        else if (pokemon is FireGuy fireGuy)
         {
-            attacks.Add($"Arson");
+            attacks.Add(() => fireGuy.Arson(target));
+            names.Add($"Arson"); 
         }
-        else if (typeof(FirePro) == pokemon.GetType())
+        else if (pokemon is FirePro firePro)
         {
-            attacks.Add($"Overheat");
+            attacks.Add(() => firePro.Overheat(target));
+            names.Add($"Overheat"); 
         }
-        else if (typeof(GrassMan) == pokemon.GetType())
+        else if (pokemon is GrassMan grassMan)
         {
-            attacks.Add($"SeadBomb");
+            attacks.Add(() => grassMan.SeadBomb(target));
+            names.Add($"SeedBomb"); 
         }
-        else if (typeof(FishMan) == pokemon.GetType())
+        else if (pokemon is FishMan fishMan)
         {
-            attacks.Add($"EatFish");
+            attacks.Add(() => fishMan.EatFish());
+            names.Add($"EatFish"); 
         }
 
         for (int i = 0; i < attacks.Count; i++)
         {
-            Console.WriteLine($"{attacks[i]}");
+            Console.WriteLine($"{names[i]}");
         }
         return attacks;
-    }
-
-    public void Attack(Action metod)
-    {
-        metod();
     }
 
     void AllPokemonPrint(ref List<Pokemon> Pokemons)
@@ -113,6 +119,15 @@ public class GameLoop
 
     void HowManyPlayers(ref List<Pokemon> Pokemons)
     {
+        var pokemonMap = new Dictionary<int, Func<Pokemon>>
+        {
+            { 1, () => new Gibble() },
+            { 2, () => new FireGuy() },
+            { 3, () => new FirePro() },
+            { 4, () => new GrassMan() },
+            { 5, () => new FishMan() }
+        };
+
         Global.Funktion.PrintString("Welcome to pokemon game");
         int howManyGamers = Global.Funktion.TypeInt("How many players should there be?", 2, int.MaxValue);
         Console.Clear();
@@ -120,25 +135,9 @@ public class GameLoop
         {
             howManyGamers--;
             int whatType = Global.Funktion.TypeInt($"What pokemon do you want!\n1 = Gibble\n2 = FireGuy\n3 = FirePro\n4 = GrassMan\n5 = FishMan", 1, 5);
-            if (whatType == 1)
+            if (pokemonMap.TryGetValue(whatType, out var createPokemon))
             {
-                Pokemons.Add(new Gibble());
-            }
-            else if (whatType == 2)
-            {
-                Pokemons.Add(new FireGuy());
-            }
-            else if (whatType == 3)
-            {
-                Pokemons.Add(new FirePro());
-            }
-            else if (whatType == 4)
-            {
-                Pokemons.Add(new GrassMan());
-            }
-            else if (whatType == 5)
-            {
-                Pokemons.Add(new FishMan());
+                Pokemons.Add(createPokemon());
             }
             Console.Clear();
         }
