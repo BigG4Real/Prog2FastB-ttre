@@ -12,3 +12,4 @@ C:\Users\gustav.jonssonjuho\Documents\Programering\C#\Prog2FastBättre\Pokemon\o
 C:\Users\gustav.jonssonjuho\Documents\Programering\C#\Prog2FastBättre\Pokemon\obj\Debug\net9.0\Pokemon.pdb
 C:\Users\gustav.jonssonjuho\Documents\Programering\C#\Prog2FastBättre\Pokemon\obj\Debug\net9.0\Pokemon.genruntimeconfig.cache
 C:\Users\gustav.jonssonjuho\Documents\Programering\C#\Prog2FastBättre\Pokemon\obj\Debug\net9.0\ref\Pokemon.dll
+C:\Users\gustav.jonssonjuho\Documents\Programering\C#\Prog2FastBättre\Pokemon\obj\Debug\net9.0\Pokemon.sourcelink.json
