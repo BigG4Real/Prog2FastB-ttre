@@ -38,7 +38,8 @@ public class GameLoop
         Global.Funktion.PrintString("Welcome to pokemon game");
         int howManyGamers = Global.Funktion.TypeInt("How many players should there be?", 2, int.MaxValue);
         Console.Clear();
-        
+
+        //A loop that will make a new pokemon for each pokemon
         while (howManyGamers > 0)
         {
             howManyGamers--;
@@ -76,11 +77,16 @@ public class GameLoop
         }
     }
 
-    // https://stackoverflow.com/questions/23437970/how-to-create-a-list-of-methods-then-execute-them
+    //All of the attacks that the pokemon is capible of doing
+    //Used a HashSet because the same attack should not be there more then once
+    //Used a action because its bessacly a metod and the pokemon have metods as attacks
     HashSet<Action> AllAttacks(Pokemon pokemon, IDamageble target)
     {
+        //Makes all of the attacks and name of the attacks
         HashSet<Action> attacks = new();
         List<string> names = new();
+
+        //Gives all of the attacks of a DragonType
         if (pokemon is DragonType dragon)
         {
             attacks.Add(() => dragon.DragonTail(target));
@@ -88,6 +94,7 @@ public class GameLoop
             attacks.Add(() => dragon.Outrage(target));
             names.Add($"Outrage");
         }
+        //Gives all of the attacks of a FireType
         else if (pokemon is FireType fire)
         {
             attacks.Add(() => fire.Flamethrower(target));
@@ -95,6 +102,7 @@ public class GameLoop
             attacks.Add(() => fire.Ember(target));
             names.Add($"Ember");
         }
+        //Gives all of the attacks of a WaterType
         else if (pokemon is WaterType water)
         {
             attacks.Add(() => water.WaterBomb(target));
@@ -102,6 +110,7 @@ public class GameLoop
             attacks.Add(() => water.Spit(target));
             names.Add($"Spit");
         }
+        //Gives all of the attacks of a GrassType
         else if (pokemon is GrassType grass)
         {
             attacks.Add(() => grass.SeedBomb(target));
@@ -110,55 +119,67 @@ public class GameLoop
             names.Add($"GrassGrow");
         }
 
-        //Special move
+        //Gives all of the special attacks of a Gibble
         if (pokemon is Gibble gibble)
         {
             attacks.Add(() => gibble.Instakill(target));
             names.Add($"Instakill");
         }
+        //Gives all of the special attacks of a FireGuy
         else if (pokemon is FireGuy fireGuy)
         {
             attacks.Add(() => fireGuy.Arson(target));
             names.Add($"Arson");
         }
+        //Gives all of the special attacks of a FirePro
         else if (pokemon is FirePro firePro)
         {
             attacks.Add(() => firePro.Overheat(target));
             names.Add($"Overheat");
         }
+        //Gives all of the special attacks of a GrassMan
         else if (pokemon is GrassMan grassMan)
         {
             attacks.Add(() => grassMan.SeadBomb(target));
             names.Add($"SeedBomb");
         }
+        //Gives all of the special attacks of a FishMan
         else if (pokemon is FishMan fishMan)
         {
             attacks.Add(() => fishMan.EatFish());
             names.Add($"EatFish");
         }
 
+        //Prints all of the names of the attacks
         for (int i = 0; i < attacks.Count; i++)
         {
             Console.WriteLine($"{names[i]}");
         }
+
+        //Returns all of the metod attacks
         return attacks;
     }
 
+    //Prints all of the pokemons name, health and ID
     void AllPokemonPrint(ref List<Pokemon> Pokemons)
     {
+        //Go though all of the pokemons and prints thier name, health and ID
         for (int i = 0; i < Pokemons.Count; i++)
         {
             Console.WriteLine($"Name: {Pokemons[i].Name}\nHealth: {Pokemons[i].Health}\nID: {i + 1}\n");
         }
     }
 
+    //Checks if any player died and removes them form the pokemon group
     void RemoveDeadPlayers(ref List<Pokemon> Pokemons)
     {
+        //Go though all of the pokemons and removes if there health is or lower then 0
         for (int i = 0; i < Pokemons.Count; i++)
         {
             if (Pokemons[i].Health <= 0)
             {
                 Pokemons.Remove(Pokemons[i]);
+                //Have a i-- because otherwise it jumps over diffrent pokemons 
                 i--;
             }
         }

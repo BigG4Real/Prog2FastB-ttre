@@ -1,4 +1,7 @@
-﻿//All diffrent using
+﻿//---IMPORTANT---\\ 
+//The class diagram is in the ClassDiagram.png
+
+//All diffrent using
 #region All of using
 using Pokemon;
 #endregion

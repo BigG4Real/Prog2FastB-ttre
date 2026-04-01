@@ -13,6 +13,7 @@ public abstract class Pokemon : IDamageble
     //The name the pokemon will have
     public string Name { get; protected set; }
     //A list of all pokemons in the game
+    //Used a list because it is easier to add stuff to it compared to a array
     public static List<Pokemon> allPokemons = new List<Pokemon>();
     //All of the Types the pokemon is
     public List<string> Types { get; protected set; } = new List<string>();
